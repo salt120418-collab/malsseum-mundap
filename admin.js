@@ -20,6 +20,12 @@ try{
  $('login-button').disabled=false;$('reset').disabled=false;status('관리자 계정으로 로그인하세요.');
  $('login').onsubmit=async e=>{e.preventDefault();$('login-button').disabled=true;try{await A.signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);$('password').value=''}catch{status('로그인하지 못했습니다. 이메일과 비밀번호를 확인하세요.')}finally{$('login-button').disabled=false}};
  $('reset').onclick=async()=>{const email=$('email').value.trim();if(!email){status('이메일을 입력하세요.');return}try{await A.sendPasswordResetEmail(auth,email);status('등록된 계정이라면 비밀번호 재설정 안내를 받을 수 있습니다.')}catch{status('메일 요청을 처리하지 못했습니다.')}};
+ $('activateStudy').onclick=async()=>{
+  const start=$('studyStart').value;
+  if(!start){status('적용할 날짜와 시간을 한국 시간으로 입력하세요.');return}
+  if(!confirm(start+' (한국 시간)을 등록할까요? 이 기준 시각은 한 번 등록하면 고정됩니다.'))return;
+  try{const result=await api('safetyActivateStudy14',{start:start+':00+09:00'});status('등록된 기준 시각 · '+new Date(result.start).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' (한국 시간)')}catch(e){status('기준 시각을 등록하지 못했습니다. '+e.message)}
+ };
  $('logout').onclick=()=>A.signOut(auth);
  $('prepare').onclick=async()=>{if(!confirm('새 버전 배포 전 기존 닉네임을 예약합니다. 기존 이름이나 점수는 바꾸지 않습니다. 진행할까요?'))return;$('prepare').disabled=true;try{let cursor=null,count=0;do{const r=await api('safetyPrepareLegacyNicknames',{cursor});cursor=r.cursor;count+=r.reserved;status(`${count}개 닉네임 예약 중…`)}while(cursor);status(`완료: 기존 닉네임 ${count}개. 이제 새 앱 테스트를 진행하세요.`)}catch(e){status(`설정 중단: ${e.message}. 중복 이름을 확인한 뒤 다시 실행하세요.`)}finally{$('prepare').disabled=false}};
  A.onAuthStateChanged(auth,user=>{$('login').hidden=!!user;$('toolbar').hidden=!user;$('reports').replaceChildren();$('more').hidden=true;if(user)load();else status('관리자 계정으로 로그인하세요.')});

@@ -6,13 +6,14 @@
 <p>한영혼선교회 · One Soul Mission</p>
 <nav aria-label="Language"><a href="#ko">한국어</a><a href="#en">English</a><a href="#es">Español</a></nav>
 <article id="ko" lang="ko">
-<h2>개인정보처리방침</h2><p>최종 수정: 2026년 10월 14일</p>
+<h2>개인정보처리방침</h2><p>최종 수정: 2026년 11월 30일</p>
 <p>한영혼선교회(One Soul Mission)는 말씀 문답 앱의 개인정보 처리 주체입니다.</p>
 <h3>1. 처리 정보와 목적</h3>
 <ul>
 <li>Firebase 익명 사용자 식별자(UID)를 계정 구분에 사용합니다. 일반 이용자는 이메일·비밀번호로 가입하지 않지만, 익명 인증도 식별자를 사용하는 방식입니다.</li>
 <li>닉네임, 누적 포인트, 선택 배지, 업데이트 시각을 Cloud Firestore에 저장하여 프로필·랭킹을 제공합니다. 닉네임 중복 방지를 위한 정규화된 이름의 해시와 UID 연결도 보관합니다.</li>
 <li>학습·오답·출제 기록, 날짜·연속 학습 기록, 카테고리 통계, 사용 가능 포인트, 잠금 해제 기록, 언어·효과음 설정은 기기에 저장합니다. 상세 학습 기록 전체를 서버에 동기화하지는 않습니다.</li>
+<li>한국 시간 기준 일별 획득 점수와 문항별 중복 지급 방지용 해시를 서버에 보관합니다. 학습 규칙 전환과 해금 처리를 위해 최초 닉네임 등록 시각, 기존 읽을거리 구매 ID, 사용 가능 잔액을 확인하고 환급·차액 지원·해금 내역을 계정에 기록합니다. 랭킹에는 어제 획득한 점수를 표시합니다.</li>
 <li>신고자·대상 UID, 신고 당시 닉네임, 선택한 신고 사유, 처리 상태·시각, 관리자 식별자와 조치 기록을 신고 처리에 사용합니다. 닉네임 규칙 동의, 변경 제한 및 사용자 안내도 보관합니다.</li>
 <li>삭제 본인 확인을 위해 비밀 확인 코드의 해시, 발급 시각과 삭제 진행 상태를 서버에 저장합니다. 원문 코드는 앱의 보안 저장소에 보관하며 삭제 시 서버에 전송합니다. 요청 제한을 위해 UID 또는 접속 IP에서 만든 해시와 요청 횟수·만료 시각을 처리합니다.</li>
 <li>이메일 문의 시 발신 주소와 문의 내용을 답변·본인 확인에 사용합니다. Firebase와 웹 호스팅 제공자는 연결·보안 목적으로 IP 주소, 사용자 에이전트 등 기술 정보를 처리할 수 있습니다.</li>
@@ -36,13 +37,14 @@
 <p>열람·정정·삭제 및 적용 법령상 권리 행사, 닉네임 조치 이의 문의: 한영혼선교회 / <a href="mailto:salt418@naver.com">salt418@naver.com</a>. 최소한의 본인 확인을 요청할 수 있습니다. 기능·처리 방식 변경 시 방침과 수정일을 갱신하며 필요한 고지·동의 절차를 따릅니다.</p>
 </article>
 <article id="en" lang="en">
-<h2>Privacy Policy</h2><p>Last updated: October 14, 2026</p>
+<h2>Privacy Policy</h2><p>Last updated: November 30, 2026</p>
 <p>One Soul Mission (한영혼선교회) is responsible for personal information processed in the Bible Q&amp;A app.</p>
 <h3>1. Information and purposes</h3>
 <ul>
 <li>A Firebase anonymous user identifier (UID) identifies your account. Ordinary users do not register with an email and password; anonymous authentication still uses an identifier.</li>
 <li>Cloud Firestore stores your nickname, cumulative points, selected badge and update time for profiles and rankings. A hash of the normalized nickname linked to the UID prevents duplicate names.</li>
 <li>Learning, incorrect-answer and question records, dates and streaks, category statistics, available points, unlocked content, language and sound settings are stored on your device. Not all detailed learning records are synchronized to the server.</li>
+<li>The server records points earned per Korean calendar day and hashed question IDs to prevent duplicate credits. To apply the new study rules, we check the first nickname registration time, earlier reading purchases and the available balance, and record refunds, shortfall support and category unlocks for the account. The ranking displays points earned yesterday.</li>
 <li>Reports include reporter and target UIDs, the reported nickname, selected reason, status, timestamps, administrator identifier and actions. These support moderation. We also store nickname-rule acceptance, restrictions and notices.</li>
 <li>For deletion verification, the server stores a hash of a secret code, its issue time and deletion status. The original code is held in the App’s secure storage and transmitted when requesting deletion. Request limits use hashes derived from UIDs or connection IP addresses, counters and expiry times.</li>
 <li>Email inquiries use your sender address and message for responses and verification. Firebase and web hosts may process IP addresses, user-agent information and other technical data for connections and security.</li>
@@ -66,13 +68,14 @@
 <p>For access, correction, deletion, rights under applicable law or moderation appeals, contact One Soul Mission at <a href="mailto:salt418@naver.com">salt418@naver.com</a>. Minimal ownership verification may be requested. We update this policy and its date when processing changes and follow applicable notice and consent requirements.</p>
 </article>
 <article id="es" lang="es">
-<h2>Política de privacidad</h2><p>Última actualización: 14 de octubre de 2026</p>
+<h2>Política de privacidad</h2><p>Última actualización: 30 de noviembre de 2026</p>
 <p>One Soul Mission (한영혼선교회) es responsable de la información personal tratada en la aplicación Preguntas bíblicas.</p>
 <h3>1. Información y finalidades</h3>
 <ul>
 <li>Un identificador anónimo de Firebase (UID) identifica tu cuenta. Los usuarios habituales no se registran con correo y contraseña; la autenticación anónima también utiliza un identificador.</li>
 <li>Cloud Firestore guarda el apodo, los puntos acumulados, la insignia seleccionada y la fecha de actualización para perfiles y clasificaciones. Un hash del apodo normalizado vinculado al UID evita nombres duplicados.</li>
 <li>Los registros de aprendizaje, errores y preguntas, fechas y rachas, estadísticas por categoría, puntos disponibles, contenidos desbloqueados e idioma y sonido se guardan en el dispositivo. No se sincronizan todos los registros detallados con el servidor.</li>
+<li>El servidor guarda los puntos ganados cada día según la hora de Corea y un hash del identificador de cada pregunta para evitar abonos duplicados. Para aplicar las reglas de estudio, comprobamos la fecha del primer registro del apodo, las lecturas adquiridas y el saldo disponible. Registramos en la cuenta los reembolsos, las ayudas y las categorías abiertas. La clasificación muestra los puntos ganados ayer.</li>
 <li>Las denuncias incluyen los UID del denunciante y del usuario denunciado, el apodo denunciado, el motivo seleccionado, el estado, las fechas, el identificador del administrador y sus medidas. También se guardan la aceptación de las reglas, restricciones y avisos.</li>
 <li>Para verificar la eliminación, el servidor guarda un hash del código secreto, su fecha de emisión y el estado de eliminación. El código original se conserva en el almacenamiento seguro de la Aplicación y se transmite al solicitar la eliminación. Los límites de solicitudes usan hashes derivados del UID o de la IP de conexión, contadores y fechas de caducidad.</li>
 <li>Las consultas por correo utilizan tu dirección y mensaje para responder y verificar la titularidad. Firebase y el alojamiento web pueden tratar IP, datos del agente de usuario y otros datos técnicos para conexión y seguridad.</li>
