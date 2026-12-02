@@ -1,12 +1,12 @@
 {
   "notices": [
     {
-      "id": "notice-update-2-3-5-2026-11",
+      "id": "notice-update-2-3-7-2026-12",
       "enabled": true,
       "title": {
-        "ko": "말씀 문답 학습 규칙 업데이트",
-        "en": "Bible Q&A Learning Rules Update",
-        "es": "Actualización de las reglas de estudio"
+        "ko": "로그인 및 백업 기능 추가",
+        "en": "New Login and Backup Features",
+        "es": "Nuevas funciones de inicio de sesión y copia de seguridad"
       },
       "body": {
         "ko": "자동 업데이트가 되지 않았다면 Google Play 스토어에서 최신 버전으로 직접 업데이트해 주세요.",
@@ -14,14 +14,14 @@
         "es": "Si la app no se actualizó automáticamente, actualízala manualmente a la versión más reciente desde Google Play Store."
       },
       "image": {
-        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k7.png",
-        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e7.png",
-        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s7.png"
+        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k8.png",
+        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e8.png",
+        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s8.png"
       },
       "alt": {
-        "ko": "말씀 문답 학습 규칙 업데이트",
-        "en": "Bible Q&A Learning Rules Update",
-        "es": "Actualización de las reglas de estudio"
+        "ko": "로그인 및 백업 기능 추가",
+        "en": "New Login and Backup Features",
+        "es": "Nuevas funciones de inicio de sesión y copia de seguridad"
       }
     }
   ]
