@@ -1,3 +1,28 @@
 {
-  "notices": []
+  "notices": [
+    {
+      "id": "notice-login-backup-2026-12-v2",
+      "enabled": true,
+      "title": {
+        "ko": "로그인 및 백업 기능 추가",
+        "en": "New Login and Backup Features",
+        "es": "Nuevas funciones de inicio de sesión y copia de seguridad"
+      },
+      "body": {
+        "ko": "자동 업데이트가 되지 않았다면 Google Play 스토어에서 최신 버전으로 직접 업데이트해 주세요.",
+        "en": "If the app did not update automatically, please update to the latest version manually from the Google Play Store.",
+        "es": "Si la app no se actualizó automáticamente, actualízala manualmente a la versión más reciente desde Google Play Store."
+      },
+      "image": {
+        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k8.png",
+        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e8.png",
+        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s8.png"
+      },
+      "alt": {
+        "ko": "로그인 및 백업 기능 추가",
+        "en": "New Login and Backup Features",
+        "es": "Nuevas funciones de inicio de sesión y copia de seguridad"
+      }
+    }
+  ]
 }
