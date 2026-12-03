@@ -17,7 +17,7 @@ async function loadStats(){
   if(request!==statsRequest)return;
   $('registered').textContent=registered.toLocaleString('ko-KR');
   const lines=days.map(day=>{
-   const tr=document.createElement('tr'),date=el('th',day.day),countries=document.createElement('td');date.scope='row';
+   const tr=document.createElement('tr'),date=el('th',day.tracked && (day.limit || 10) === 10 ? day.day+' (상위 10명 기준)' : day.day),countries=document.createElement('td');date.scope='row';
    if(!day.tracked)countries.textContent='미집계';
    else if(!day.countries.length)countries.textContent='득점자 없음';
    else countries.textContent=day.countries.map(item=>countryLabel(item.country)+' '+item.count+'명').join(' · ');

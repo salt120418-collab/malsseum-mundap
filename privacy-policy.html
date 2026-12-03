@@ -17,7 +17,7 @@
 <li>신고자·대상 UID, 신고 당시 닉네임, 선택한 신고 사유, 처리 상태·시각, 관리자 식별자와 조치 기록을 신고 처리에 사용합니다. 닉네임 규칙 동의, 변경 제한 및 사용자 안내도 보관합니다.</li>
 <li>삭제 본인 확인을 위해 비밀 확인 코드의 해시, 발급 시각과 삭제 진행 상태를 서버에 저장합니다. 원문 코드는 앱의 보안 저장소에 보관하며 삭제 시 서버에 전송합니다. 요청 제한을 위해 UID 또는 접속 IP에서 만든 해시와 요청 횟수·만료 시각을 처리합니다.</li>
 <li>이메일 문의 시 발신 주소와 문의 내용을 답변·본인 확인에 사용합니다. Firebase와 웹 호스팅 제공자는 연결·보안 목적으로 IP 주소, 사용자 에이전트 등 기술 정보를 처리할 수 있습니다.</li>
-<li>일간 랭킹 상위 10명의 국가별 인원을 관리자에게 제공하기 위해 문답 득점 시 기기의 지역 코드와 계정 ID를 일시 보관합니다. 지역 코드를 알 수 없으면 국가 미확인으로 집계합니다. 최근 7일 통계에는 날짜별 국가와 인원만 표시합니다. 일자별 지역 정보는 집계 기간이 지나면 정기 삭제 작업으로 지웁니다.</li>
+<li>일간 랭킹 득점자 중 상위 최대 1,000명의 국가별 인원을 관리자에게 제공하기 위해 문답 득점 시 기기의 지역 코드와 계정 ID를 일시 보관합니다. 지역 코드를 알 수 없으면 국가 미확인으로 집계합니다. 최근 7일 통계에는 날짜별 국가와 인원만 표시합니다. 일자별 지역 정보는 집계 기간이 지나면 정기 삭제 작업으로 지웁니다.</li>
 </ul>
 <h3>2. 공개 정보와 닉네임 관리</h3>
 <p>닉네임·포인트·배지·순위는 다른 앱 이용자에게 공개됩니다. 실명·전화번호·이메일 등 개인정보를 닉네임에 넣지 마세요. 부적절한 닉네임은 신고할 수 있으며, 운영자가 검토 후 중립적인 이름으로 바꾸거나 변경을 제한할 수 있습니다. 사유는 해당 이용자의 앱에 안내됩니다. 잠금 상태에서는 이름을 직접 바꿀 수 없으며 문의할 수 있습니다.</p>
@@ -49,7 +49,7 @@
 <li>Reports include reporter and target UIDs, the reported nickname, selected reason, status, timestamps, administrator identifier and actions. These support moderation. We also store nickname-rule acceptance, restrictions and notices.</li>
 <li>For deletion verification, the server stores a hash of a secret code, its issue time and deletion status. The original code is held in the App’s secure storage and transmitted when requesting deletion. Request limits use hashes derived from UIDs or connection IP addresses, counters and expiry times.</li>
 <li>Email inquiries use your sender address and message for responses and verification. Firebase and web hosts may process IP addresses, user-agent information and other technical data for connections and security.</li>
-<li>When you earn quiz points, we temporarily store the device region code and account ID to count countries represented in the daily top ten. Missing regions appear as unknown. The administrator sees country counts by day for the last seven days. A scheduled task removes dated region records after the reporting period.</li>
+<li>When you earn quiz points, we temporarily store the device region code and account ID to count countries represented among up to 1,000 top-scoring players each day. Missing regions appear as unknown. The administrator sees country counts by day for the last seven days. A scheduled task removes dated region records after the reporting period.</li>
 </ul>
 <h3>2. Public information and moderation</h3>
 <p>Other App users can see your nickname, points, badge and rank. Do not put your real name, phone number, email or other personal information in your nickname. Users can report inappropriate nicknames. After review, an administrator may replace a nickname with a neutral name or restrict changes. The affected user receives an in-app explanation. A locked nickname cannot be changed by the user; contact us to request review.</p>
@@ -81,7 +81,7 @@
 <li>Las denuncias incluyen los UID del denunciante y del usuario denunciado, el apodo denunciado, el motivo seleccionado, el estado, las fechas, el identificador del administrador y sus medidas. También se guardan la aceptación de las reglas, restricciones y avisos.</li>
 <li>Para verificar la eliminación, el servidor guarda un hash del código secreto, su fecha de emisión y el estado de eliminación. El código original se conserva en el almacenamiento seguro de la Aplicación y se transmite al solicitar la eliminación. Los límites de solicitudes usan hashes derivados del UID o de la IP de conexión, contadores y fechas de caducidad.</li>
 <li>Las consultas por correo utilizan tu dirección y mensaje para responder y verificar la titularidad. Firebase y el alojamiento web pueden tratar IP, datos del agente de usuario y otros datos técnicos para conexión y seguridad.</li>
-<li>Al ganar puntos guardamos temporalmente el código de región del dispositivo y el identificador de cuenta para contar los países representados entre los diez primeros del día. Si falta la región, aparece como desconocida. La administración ve únicamente los países y sus cifras por fecha durante los últimos siete días. Una tarea periódica borra los registros de región al finalizar el período.</li>
+<li>Al ganar puntos guardamos temporalmente el código de región del dispositivo y el identificador de cuenta para contar los países representados entre los primeros mil jugadores que obtengan puntos cada día. Si falta la región, aparece como desconocida. La administración ve únicamente los países y sus cifras por fecha durante los últimos siete días. Una tarea periódica borra los registros de región al finalizar el período.</li>
 </ul>
 <h3>2. Información pública y moderación</h3>
 <p>Otros usuarios ven tu apodo, puntos, insignia y puesto. No incluyas tu nombre real, teléfono, correo u otros datos personales en el apodo. Los usuarios pueden denunciar apodos inapropiados. Tras revisarlos, un administrador puede sustituirlos por un nombre neutral o restringir sus cambios. Se explica el motivo al usuario afectado dentro de la Aplicación. Un apodo bloqueado no puede cambiarse directamente; puedes solicitar una revisión.</p>
