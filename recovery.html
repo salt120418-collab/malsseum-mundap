@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://asia-northeast3-malsseum-mundap.cloudfunctions.net; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>말씀문답 · Bible Q&amp;A · Preguntas bíblicas</title>
+  <link rel="stylesheet" href="safety.css">
+</head>
+<body>
+  <main>
+    <p id="brand">말씀문답</p>
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">이메일 인증 · 비밀번호 재설정</h1>
+      <form id="action" hidden>
+        <div id="passwords" hidden>
+          <label id="password-label" for="password"></label>
+          <input id="password" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+          <label id="repeat-label" for="repeat"></label>
+          <input id="repeat" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+        </div>
+        <div class="actions"><button type="submit" id="submit"></button></div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <noscript>JavaScript를 켜 주세요. Enable JavaScript. Activa JavaScript.</noscript>
+    </section>
+  </main>
+  <script type="module" src="recovery.js"></script>
+</body>
+</html>
