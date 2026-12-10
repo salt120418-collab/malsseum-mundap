@@ -1,12 +1,12 @@
 {
   "notices": [
     {
-      "id": "notice-update-2-3-9-2026-12",
+      "id": "notice-update-2-3-10-2026-12",
       "enabled": true,
       "title": {
-        "ko": "비밀번호 찾기 기능 추가",
-        "en": "Password Recovery Added",
-        "es": "Recuperación de contraseña"
+        "ko": "주간 랭킹으로 변경",
+        "en": "Weekly Ranking Update",
+        "es": "Clasificación semanal"
       },
       "body": {
         "ko": "자동 업데이트가 되지 않았다면 Google Play 스토어에서 최신 버전으로 직접 업데이트해 주세요.",
@@ -14,14 +14,14 @@
         "es": "Si la app no se actualizó automáticamente, actualízala manualmente a la versión más reciente desde Google Play Store."
       },
       "image": {
-        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k9.png",
-        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e9.png",
-        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s9.png"
+        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k10.png",
+        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e10.webp",
+        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s10.webp"
       },
       "alt": {
-        "ko": "비밀번호 찾기 기능 추가",
-        "en": "Password Recovery Added",
-        "es": "Recuperación de contraseña"
+        "ko": "주간 랭킹으로 변경",
+        "en": "Weekly Ranking Update",
+        "es": "Clasificación semanal"
       }
     }
   ]
