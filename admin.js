@@ -35,7 +35,7 @@ async function loadStats(){
 }
 async function load(more=false){if(loading)return;const generation=authGeneration;loading=true;$('refresh').disabled=true;$('more').disabled=true;$('filter').disabled=true;try{
  const {reports,cursor:next}=await api('safetyListReports',{cursor:more?cursor:null,filter:$('filter').value});if(generation!==authGeneration)return;if(!more)$('reports').replaceChildren();cursor=next;
- for(const r of reports){if($('filter').value==='open'?r.status!=='open':r.status==='open')continue;const card=el('article','');card.className='card';card.append(el('h2',r.nickname||'(삭제된 사용자)'),el('p',`신고 사유: ${reasons[r.reason]||r.reason}`),el('p',`접수: ${r.createdAt||''} · 상태: ${{open:'미처리',dismissed:'문제없음',resolved:'조치 완료'}[r.status]||r.status}`),el('p',`신고 번호: ${r.id}`));
+ for(const r of reports){if($('filter').value==='open'?r.status!=='open':r.status==='open')continue;const card=el('article','');card.className='card';card.append(el('h2','신고 대상: '+(r.nickname||'(삭제된 사용자)')),el('p','신고자 (현재 닉네임): '+(r.reporterNickname||'확인 불가')),el('p',`신고 사유: ${reasons[r.reason]||r.reason}`),el('p',`접수: ${r.createdAt||''} · 상태: ${{open:'미처리',dismissed:'문제없음',resolved:'조치 완료'}[r.status]||r.status}`),el('p',`신고 번호: ${r.id}`));
   const reason=document.createElement('select');reason.setAttribute('aria-label','사용자에게 안내할 사유');for(const [v,label] of Object.entries(reasons)){const o=el('option',label);o.value=v;reason.append(o)}reason.value=r.reason;card.append(reason);
   const controls=document.createElement('div');controls.className='actions';
   for(const [action,label] of [['dismiss','문제없음'],['rename','임시 이름으로 변경'],['lock','임시 이름 + 변경 제한'],['unlock','변경 제한 해제']]){
