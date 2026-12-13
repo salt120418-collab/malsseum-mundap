@@ -1,12 +1,12 @@
 {
   "notices": [
     {
-      "id": "notice-update-2-3-10-2026-12",
+      "id": "notice-gospels-explanation-2026-12-13",
       "enabled": true,
       "title": {
-        "ko": "주간 랭킹으로 변경",
-        "en": "Weekly Ranking Update",
-        "es": "Clasificación semanal"
+        "ko": "사복음서 문답 해설 추가",
+        "en": "Gospel Explanations Added",
+        "es": "Nuevas explicaciones de los Evangelios"
       },
       "body": {
         "ko": "자동 업데이트가 되지 않았다면 Google Play 스토어에서 최신 버전으로 직접 업데이트해 주세요.",
@@ -14,14 +14,14 @@
         "es": "Si la app no se actualizó automáticamente, actualízala manualmente a la versión más reciente desde Google Play Store."
       },
       "image": {
-        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k10.png",
-        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e10.webp",
-        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s10.webp"
+        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k11.webp",
+        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e11.webp",
+        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s11.webp"
       },
       "alt": {
-        "ko": "주간 랭킹으로 변경",
-        "en": "Weekly Ranking Update",
-        "es": "Clasificación semanal"
+        "ko": "사복음서 문답 해설 추가",
+        "en": "Gospel Explanations Added",
+        "es": "Nuevas explicaciones de los Evangelios"
       }
     }
   ]
