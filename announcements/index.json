@@ -1,12 +1,12 @@
 {
   "notices": [
     {
-      "id": "notice-gospels-explanation-2026-12-13",
+      "id": "notice-update-2-3-11-2026-12",
       "enabled": true,
       "title": {
-        "ko": "사복음서 문답 해설 추가",
-        "en": "Gospel Explanations Added",
-        "es": "Nuevas explicaciones de los Evangelios"
+        "ko": "새 배지 및 묵상 콘텐츠 추가",
+        "en": "New Badges and Reflections",
+        "es": "Nuevas insignias y reflexiones"
       },
       "body": {
         "ko": "자동 업데이트가 되지 않았다면 Google Play 스토어에서 최신 버전으로 직접 업데이트해 주세요.",
@@ -14,14 +14,14 @@
         "es": "Si la app no se actualizó automáticamente, actualízala manualmente a la versión más reciente desde Google Play Store."
       },
       "image": {
-        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k11.webp",
-        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e11.webp",
-        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s11.webp"
+        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k12.png",
+        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e12.png",
+        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s12.png"
       },
       "alt": {
-        "ko": "사복음서 문답 해설 추가",
-        "en": "Gospel Explanations Added",
-        "es": "Nuevas explicaciones de los Evangelios"
+        "ko": "새 배지 및 묵상 콘텐츠 추가",
+        "en": "New Badges and Reflections",
+        "es": "Nuevas insignias y reflexiones"
       }
     }
   ]
