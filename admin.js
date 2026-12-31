@@ -2,7 +2,82 @@ const $=id=>document.getElementById(id),reasons={abuse:'욕설·괴롭힘',hate:
 let auth,api,cursor=null,loading=false,statsRequest=0,authGeneration=0;
 function status(v){$('status').textContent=v}
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+// Count Korean calendar days, regardless of the administrator's time zone.
+function joinedLabel(joined,now=Date.now()){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(joined))return '확인 불가';
+ const start=Date.parse(joined+'T00:00:00+09:00');
+ if(!Number.isFinite(start)||start>now)return '확인 불가';
+ const days=Math.floor((now-start)/86400000)+1;
+ return joined+' · '+days.toLocaleString('ko-KR')+'일째';
+}
+let dateRequest=0;
+let learningRequest=0;
+function rateLabel(count,total){
+ if(!total||count==null)return '—';
+ return (count*100/total).toLocaleString('ko-KR',{maximumFractionDigits:1})+'%';
+}
+function rateCell(n,total,note){
+ const td=document.createElement('td');
+ if(!total||n==null){td.textContent=note||'—';return td}
+ td.append(el('strong',rateLabel(n,total)),el('small',n+'명 / '+total+'명'));
+ if(note)td.append(el('small',note));
+ return td;
+}
+async function showLearning(){
+ const request=++learningRequest,button=$('load-learning');
+ button.disabled=true;$('learning-status').textContent='집계 중…';
+ try{
+  const {rows}=await api('safetyRankingStats',{showLearning:true});
+  if(request!==learningRequest)return;
+  $('learning-rows').replaceChildren(...rows.map(({day,visits,first,returned,age})=>{
+   const tr=document.createElement('tr'),date=el('th',day);date.scope='row';
+   tr.append(date);
+   if(!visits){
+    const empty=el('td','집계 전 또는 대상자 없음');empty.colSpan=3;tr.append(empty);
+   }else{
+    tr.append(el('td',visits+'명'),rateCell(first,visits,age===0?'집계 중':''),
+     rateCell(returned,first,age===0?'내일부터 집계':!first?'대상자 없음':age===1?'집계 중':''));
+   }
+   return tr;
+  }));
+  $('learning-table').hidden=false;
+  $('learning-status').textContent='오늘의 풀이와 어제 방문자의 재참여는 자정까지 집계됩니다.';
+  button.textContent='참여율 새로고침';
+ }catch(e){
+  if(request!==learningRequest)return;
+  if(String(e.code).includes('permission-denied'))return resetDates();
+  $('learning-status').textContent='참여율을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+ }finally{if(request===learningRequest)button.disabled=false}
+}
+function resetDates(){
+ learningRequest++;$('learning-rows').replaceChildren();$('learning-table').hidden=true;
+ $('learning-status').textContent='';$('load-learning').onclick=null;
+ $('load-learning').textContent='첫날·다음 날 참여율 보기';$('load-learning').disabled=false;
+ dateRequest++;$('owner-ranking').hidden=true;$('date-rows').replaceChildren();$('date-period').textContent='';
+ $('next-dates').hidden=true;$('next-dates').onclick=null;
+}
+async function showDates(weekly,cursor=null){
+ const request=++dateRequest;
+ $('date-rows').replaceChildren();$('next-dates').hidden=true;$('date-period').textContent='불러오는 중…';
+ try{
+  const page=await api('safetyRankingStats',{showDates:true,weekly,cursor});
+  if(request!==dateRequest)return;
+  $('date-period').textContent=(weekly?page.startDay+' ~ ':'')+page.day+(page.rows.length?'':' · 득점자 없음');
+  $('date-rows').replaceChildren(...page.rows.map((row,i)=>{
+   const tr=document.createElement('tr');
+   tr.append(el('td',page.offset+i+1),el('td',row.nickname),el('td',row.points+'P'),el('td',joinedLabel(row.joined)));
+   return tr;
+  }));
+  $('next-dates').hidden=!page.next;
+  $('next-dates').onclick=()=>showDates(weekly,page.next);
+ }catch(e){
+  if(request!==dateRequest)return;
+  if(String(e.code).includes('permission-denied'))return resetDates();
+  $('date-period').textContent='가입일을 불러오지 못했습니다. 다시 시도해 주세요.';
+ }
+}
 function clearStats(){
+ resetDates();
  statsRequest++;$('statistics').hidden=true;$('registered-line').hidden=true;$('country-table').hidden=true;
  $('registered').textContent='';$('country-days').replaceChildren();$('stats-status').textContent='';
 }
@@ -11,10 +86,14 @@ function countryLabel(code){
  try{return new Intl.DisplayNames(['ko'],{type:'region'}).of(code)||code}catch{return code}
 }
 async function loadStats(){
- const request=++statsRequest;
+ resetDates();const request=++statsRequest;
  try{
-  const {registered,days}=await api('safetyRankingStats',{});
+  const {registered,days,canViewDates}=await api('safetyRankingStats',{});
   if(request!==statsRequest)return;
+  if(canViewDates===true){
+   $('owner-ranking').hidden=false;$('load-learning').onclick=showLearning;
+   $('daily-dates').onclick=()=>showDates(false);$('weekly-dates').onclick=()=>showDates(true);
+  }
   $('registered').textContent=registered.toLocaleString('ko-KR');
   const lines=days.map(day=>{
    const tr=document.createElement('tr'),date=el('th',day.tracked && (day.limit || 10) === 10 ? day.day+' (상위 10명 기준)' : day.day),countries=document.createElement('td');date.scope='row';
@@ -35,7 +114,7 @@ async function loadStats(){
 }
 async function load(more=false){if(loading)return;const generation=authGeneration;loading=true;$('refresh').disabled=true;$('more').disabled=true;$('filter').disabled=true;try{
  const {reports,cursor:next}=await api('safetyListReports',{cursor:more?cursor:null,filter:$('filter').value});if(generation!==authGeneration)return;if(!more)$('reports').replaceChildren();cursor=next;
- for(const r of reports){if($('filter').value==='open'?r.status!=='open':r.status==='open')continue;const card=el('article','');card.className='card';card.append(el('h2','신고 대상: '+(r.nickname||'(삭제된 사용자)')),el('p','신고자 (현재 닉네임): '+(r.reporterNickname||'확인 불가')),el('p',`신고 사유: ${reasons[r.reason]||r.reason}`),el('p',`접수: ${r.createdAt||''} · 상태: ${{open:'미처리',dismissed:'문제없음',resolved:'조치 완료'}[r.status]||r.status}`),el('p',`신고 번호: ${r.id}`));
+ for(const r of reports){if($('filter').value==='open'?r.status!=='open':r.status==='open')continue;const card=el('article','');card.className='card';card.append(el('h2',r.nickname||'(삭제된 사용자)'),el('p',`신고 사유: ${reasons[r.reason]||r.reason}`),el('p',`접수: ${r.createdAt||''} · 상태: ${{open:'미처리',dismissed:'문제없음',resolved:'조치 완료'}[r.status]||r.status}`),el('p',`신고 번호: ${r.id}`));
   const reason=document.createElement('select');reason.setAttribute('aria-label','사용자에게 안내할 사유');for(const [v,label] of Object.entries(reasons)){const o=el('option',label);o.value=v;reason.append(o)}reason.value=r.reason;card.append(reason);
   const controls=document.createElement('div');controls.className='actions';
   for(const [action,label] of [['dismiss','문제없음'],['rename','임시 이름으로 변경'],['lock','임시 이름 + 변경 제한'],['unlock','변경 제한 해제']]){
