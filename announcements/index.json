@@ -1,12 +1,12 @@
 {
   "notices": [
     {
-      "id": "notice-20261225-code22",
+      "id": "notice-20261231-code23",
       "enabled": true,
       "title": {
-        "ko": "앱 업데이트 안내",
-        "en": "App Update Notice",
-        "es": "Aviso de actualización"
+        "ko": "새로운 믿음의 시작",
+        "en": "A New Beginning of Faith",
+        "es": "Un nuevo comienzo de fe"
       },
       "body": {
         "ko": "자동 업데이트가 되지 않았다면 Google Play 스토어에서 최신 버전으로 직접 업데이트해 주세요.",
@@ -14,14 +14,14 @@
         "es": "Si la app no se actualizó automáticamente, actualízala manualmente a la versión más reciente desde Google Play Store."
       },
       "image": {
-        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k13.png",
-        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e13.png",
-        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s13.png"
+        "ko": "https://salt120418-collab.github.io/malsseum-mundap/announcements/k14.png",
+        "en": "https://salt120418-collab.github.io/malsseum-mundap/announcements/e14.png",
+        "es": "https://salt120418-collab.github.io/malsseum-mundap/announcements/s14.png"
       },
       "alt": {
-        "ko": "앱 업데이트 안내",
-        "en": "App Update Notice",
-        "es": "Aviso de actualización"
+        "ko": "새로운 믿음의 시작",
+        "en": "A New Beginning of Faith",
+        "es": "Un nuevo comienzo de fe"
       }
     }
   ]
