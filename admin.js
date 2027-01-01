@@ -65,7 +65,10 @@ async function showDates(weekly,cursor=null){
   $('date-period').textContent=(weekly?page.startDay+' ~ ':'')+page.day+(page.rows.length?'':' · 득점자 없음');
   $('date-rows').replaceChildren(...page.rows.map((row,i)=>{
    const tr=document.createElement('tr');
-   tr.append(el('td',page.offset+i+1),el('td',row.nickname),el('td',row.points+'P'),el('td',joinedLabel(row.joined)));
+   const identity=el('td',''),country=row.countryLookupFailed?'국가 조회 실패':countryLabel(row.country);
+   identity.className='scorer';
+   identity.append(el('bdi',row.nickname),el('span',country));
+   tr.append(el('td',page.offset+i+1),identity,el('td',row.points+'P'),el('td',joinedLabel(row.joined)));
    return tr;
   }));
   $('next-dates').hidden=!page.next;
@@ -112,18 +115,47 @@ async function loadStats(){
   }
  }
 }
+function reportTime(raw){
+ const t=raw?Date.parse(raw):NaN;
+ if(!Number.isFinite(t))return '확인 불가';
+ return new Date(t+9*3600000).toISOString().slice(0,16).replace('T',' ')+' (한국 시간)';
+}
+function reportHeader(card,r,canViewReporter){
+ const target=el('h2','');
+ target.className='report-target';
+ target.append(el('span','신고 대상'),el('bdi',r.nickname||'(삭제된 사용자)'));
+ card.append(target);
+ if(canViewReporter===true){
+  const by=el('p','');by.className='report-by';
+  const name=r.reporterLookupFailed?'조회 실패 · 새로고침해 주세요':r.reporterNickname||'확인 불가';
+  by.append(el('span','신고자'),el('bdi',name));
+  if(r.reporterNickname)by.append(el('small','현재 닉네임'));
+  card.append(by);
+ }
+ const state={open:'미처리',dismissed:'문제없음',resolved:'조치 완료'}[r.status]||r.status;
+ const info=el('div','');info.className='report-meta';
+ info.append(el('p','신고 사유: '+(reasons[r.reason]||r.reason)),el('p','접수: '+reportTime(r.createdAt)),
+  el('p','상태: '+state),el('p','신고 번호: '+r.id));
+ card.append(info);
+}
 async function load(more=false){if(loading)return;const generation=authGeneration;loading=true;$('refresh').disabled=true;$('more').disabled=true;$('filter').disabled=true;try{
- const {reports,cursor:next}=await api('safetyListReports',{cursor:more?cursor:null,filter:$('filter').value});if(generation!==authGeneration)return;if(!more)$('reports').replaceChildren();cursor=next;
- for(const r of reports){if($('filter').value==='open'?r.status!=='open':r.status==='open')continue;const card=el('article','');card.className='card';card.append(el('h2',r.nickname||'(삭제된 사용자)'),el('p',`신고 사유: ${reasons[r.reason]||r.reason}`),el('p',`접수: ${r.createdAt||''} · 상태: ${{open:'미처리',dismissed:'문제없음',resolved:'조치 완료'}[r.status]||r.status}`),el('p',`신고 번호: ${r.id}`));
+ const {reports,cursor:next,canViewReporter}=await api('safetyListReports',{cursor:more?cursor:null,filter:$('filter').value});if(generation!==authGeneration)return;if(!more)$('reports').replaceChildren();
+ else if(canViewReporter!==true)for(const by of $('reports').querySelectorAll('.report-by'))by.remove();
+ cursor=next;
+ for(const r of reports){if($('filter').value==='open'?r.status!=='open':r.status==='open')continue;const card=el('article','');card.className='card';reportHeader(card,r,canViewReporter);
   const reason=document.createElement('select');reason.setAttribute('aria-label','사용자에게 안내할 사유');for(const [v,label] of Object.entries(reasons)){const o=el('option',label);o.value=v;reason.append(o)}reason.value=r.reason;card.append(reason);
   const controls=document.createElement('div');controls.className='actions';
   for(const [action,label] of [['dismiss','문제없음'],['rename','임시 이름으로 변경'],['lock','임시 이름 + 변경 제한'],['unlock','변경 제한 해제']]){
    if(r.status!=='open'&&(action!=='unlock'||r.action!=='lock'))continue;
    if(r.status==='open'&&action==='unlock')continue;
-   const button=el('button',label);button.type='button';button.onclick=async()=>{if(!confirm(`${r.nickname}: ${label} 조치를 적용할까요?`))return;const buttons=[...card.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);try{await api('safetyResolveReport',{reportId:r.id,action,reason:reason.value});status('처리했습니다.');await load(false)}catch(e){status('처리 실패: '+(e.message||e.code));buttons.forEach(x=>x.disabled=false)}};controls.append(button);
+   const button=el('button',label);button.type='button';button.onclick=async()=>{if(!confirm(`신고 대상 “${r.nickname}”에 ‘${label}’ 조치를 적용할까요?`))return;const buttons=[...card.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);try{await api('safetyResolveReport',{reportId:r.id,action,reason:reason.value});status('처리했습니다.');await load(false)}catch(e){status('처리 실패: '+(e.message||e.code));buttons.forEach(x=>x.disabled=false)}};controls.append(button);
   }card.append(controls);$('reports').append(card);
- }$('more').hidden=!cursor;status(reports.length?'신고를 확인하고 필요한 조치를 선택하세요.':'표시할 신고가 없습니다.');
- }catch(e){if(generation!==authGeneration)return;status(String(e.code).includes('permission-denied')?'관리자 권한이 없습니다. Firebase의 adminUsers 설정을 확인하세요.':'불러오지 못했습니다: '+(e.message||e.code))}finally{if(generation===authGeneration){loading=false;$('refresh').disabled=false;$('more').disabled=false;$('filter').disabled=false}}}
+ }$('more').hidden=!cursor;status(!reports.length?'표시할 신고가 없습니다.':typeof canViewReporter!=='boolean'
+   ?'신고자 표시를 위해 서버의 safetyListReports 함수를 업데이트해 주세요.'
+   :'신고를 확인하고 필요한 조치를 선택하세요.');
+ }catch(e){if(generation!==authGeneration)return;
+ if(!more||/permission-denied|unauthenticated/.test(String(e.code))){$('reports').replaceChildren();$('more').hidden=true;cursor=null}
+ status(String(e.code).includes('permission-denied')?'관리자 권한이 없습니다. Firebase의 adminUsers 설정을 확인하세요.':'불러오지 못했습니다: '+(e.message||e.code))}finally{if(generation===authGeneration){loading=false;$('refresh').disabled=false;$('more').disabled=false;$('filter').disabled=false}}}
 try{
  const [{app,functions},A,{httpsCallable}]=await Promise.all([import('./firebase-client.js'),import('https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/12.2.1/firebase-functions.js')]);
  auth=A.getAuth(app);await A.setPersistence(auth,A.browserSessionPersistence);api=async(name,data)=>(await httpsCallable(functions,name)(data)).data;

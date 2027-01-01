@@ -6,7 +6,7 @@
 <p>한영혼선교회 · One Soul Mission</p>
 <nav aria-label="Language"><a href="#ko">한국어</a><a href="#en">English</a><a href="#es">Español</a></nav>
 <article id="ko" lang="ko">
-<h2>개인정보처리방침</h2><p>최종 수정: 2026년 12월 30일</p>
+<h2>개인정보처리방침</h2><p>최종 수정: 2026년 12월 31일</p>
 <p>한영혼선교회(One Soul Mission)는 말씀 문답 앱의 개인정보 처리 주체입니다.</p>
 <h3>1. 처리 정보와 목적</h3>
 <ul>
@@ -15,10 +15,10 @@
 <li>닉네임, 누적 포인트, 선택 배지, 업데이트 시각을 Cloud Firestore에 저장하여 프로필·랭킹을 제공합니다. 닉네임 중복 방지를 위한 정규화된 이름의 해시와 UID 연결도 보관합니다.</li>
 <li>재설치와 기기 변경 후 복원을 위해 포인트·해금·문답 진행 위치·오답·배지·학습 통계를 기기와 계정 전용 서버 백업에 저장합니다. 언어·효과음 설정은 기기에 저장합니다.</li>
 <li>한국 시간 기준 일별 획득 점수와 문항별 중복 지급 방지용 해시를 서버에 보관합니다. 학습 규칙 전환과 해금 처리를 위해 최초 닉네임 등록 시각, 기존 읽을거리 구매 ID, 사용 가능 잔액을 확인하고 환급·차액 지원·해금 내역을 계정에 기록합니다. 랭킹에는 어제 획득한 점수를 표시합니다.</li>
-<li>신고자·대상 UID, 신고 당시 닉네임, 선택한 신고 사유, 처리 상태·시각, 관리자 식별자와 조치 기록을 신고 처리에 사용합니다. 닉네임 규칙 동의, 변경 제한 및 사용자 안내도 보관합니다.</li>
+<li>신고자·대상 UID, 신고 당시 닉네임, 선택한 신고 사유, 처리 상태·시각, 관리자 식별자와 조치 기록을 신고 처리에 사용합니다. 지정된 관리자 한 명은 신고를 검토할 때 신고자의 현재 닉네임을 확인할 수 있습니다. 신고 대상에게는 신고자 정보를 전달하지 않습니다. 닉네임 규칙 동의, 변경 제한 및 사용자 안내도 보관합니다.</li>
 <li>삭제 본인 확인을 위해 비밀 확인 코드의 해시, 발급 시각과 삭제 진행 상태를 서버에 저장합니다. 원문 코드는 앱의 보안 저장소에 보관하며 삭제 시 서버에 전송합니다. 요청 제한을 위해 UID 또는 접속 IP에서 만든 해시와 요청 횟수·만료 시각을 처리합니다.</li>
 <li>이메일 문의 시 발신 주소와 문의 내용을 답변·본인 확인에 사용합니다. Firebase와 웹 호스팅 제공자는 연결·보안 목적으로 IP 주소, 사용자 에이전트 등 기술 정보를 처리할 수 있습니다.</li>
-<li>일간 랭킹 득점자 중 상위 최대 1,000명의 국가별 인원을 관리자에게 제공하기 위해 문답 득점 시 기기의 지역 코드와 계정 ID를 일시 보관합니다. 지역 코드를 알 수 없으면 국가 미확인으로 집계합니다. 최근 7일 통계에는 날짜별 국가와 인원만 표시합니다. 일자별 지역 정보는 집계 기간이 지나면 정기 삭제 작업으로 지웁니다.</li>
+<li>국가별 이용 현황을 확인하기 위해 문답 득점 시 계정 ID와 기기 지역 코드를 일시 보관합니다. 관리자는 최근 7일간 일별 상위 득점자 최대 1,000명의 국가별 인원을 볼 수 있습니다. 지정된 관리자 한 명은 어제와 최근 7일 득점자 목록에서 닉네임과 함께 해당 기간의 마지막 득점일에 기록된 기기 설정 국가를 볼 수 있습니다. 지역 기록이 없으면 국가 미확인으로 표시합니다. 실제 위치를 추적하지 않으며 일반 이용자에게는 국가를 표시하지 않습니다. 일자별 지역 정보는 집계 기간이 지나면 정기 삭제 작업으로 지웁니다.</li>
 </ul>
 <h3>2. 공개 정보와 닉네임 관리</h3>
 <p>닉네임·포인트·배지·순위는 다른 앱 이용자에게 공개됩니다. 실명·전화번호·이메일 등 개인정보를 닉네임에 넣지 마세요. 부적절한 닉네임은 신고할 수 있으며, 운영자가 검토 후 중립적인 이름으로 바꾸거나 변경을 제한할 수 있습니다. 사유는 해당 이용자의 앱에 안내됩니다. 잠금 상태에서는 이름을 직접 바꿀 수 없으며 문의할 수 있습니다.</p>
@@ -40,7 +40,7 @@
 <p>열람·정정·삭제 및 적용 법령상 권리 행사, 닉네임 조치 이의 문의: 한영혼선교회 / <a href="mailto:salt418@naver.com">salt418@naver.com</a>. 최소한의 본인 확인을 요청할 수 있습니다. 기능·처리 방식 변경 시 방침과 수정일을 갱신하며 필요한 고지·동의 절차를 따릅니다.</p>
 </article>
 <article id="en" lang="en">
-<h2>Privacy Policy</h2><p>Last updated: December 30, 2026</p>
+<h2>Privacy Policy</h2><p>Last updated: December 31, 2026</p>
 <p>One Soul Mission (한영혼선교회) is responsible for personal information processed in the Bible Q&amp;A app.</p>
 <h3>1. Information and purposes</h3>
 <ul>
@@ -49,10 +49,10 @@
 <li>Cloud Firestore stores your nickname, cumulative points, selected badge and update time for profiles and rankings. A hash of the normalized nickname linked to the UID prevents duplicate names.</li>
 <li>Points, unlocked content, quiz progress, answers, badges and study statistics are stored on the device and backed up to your account so you can restore progress after reinstalling or changing devices. Language and sound preferences are stored on the device.</li>
 <li>The server records points earned per Korean calendar day and hashed question IDs to prevent duplicate credits. To apply the new study rules, we check the first nickname registration time, earlier reading purchases and the available balance, and record refunds, shortfall support and category unlocks for the account. The ranking displays points earned yesterday.</li>
-<li>Reports include reporter and target UIDs, the reported nickname, selected reason, status, timestamps, administrator identifier and actions. These support moderation. We also store nickname-rule acceptance, restrictions and notices.</li>
+<li>Reports include reporter and target UIDs, the reported nickname, selected reason, status, timestamps, administrator identifier and actions. For moderation, one designated administrator may view the reporter’s current nickname. We do not share the reporter’s identity with the reported user. We also store nickname-rule acceptance, restrictions and notices.</li>
 <li>For deletion verification, the server stores a hash of a secret code, its issue time and deletion status. The original code is held in the App’s secure storage and transmitted when requesting deletion. Request limits use hashes derived from UIDs or connection IP addresses, counters and expiry times.</li>
 <li>Email inquiries use your sender address and message for responses and verification. Firebase and web hosts may process IP addresses, user-agent information and other technical data for connections and security.</li>
-<li>When you earn quiz points, we temporarily store the device region code and account ID to count countries represented among up to 1,000 top-scoring players each day. Missing regions appear as unknown. The administrator sees country counts by day for the last seven days. A scheduled task removes dated region records after the reporting period.</li>
+<li>When you earn points, we temporarily store your device region code and account ID to understand usage by country. Administrators can see daily country counts for up to 1,000 top scorers over the last seven days. In the lists for yesterday and the last seven days, one designated administrator can see your nickname alongside the device country recorded on your last scoring day in that period. Missing regions are listed as unknown. This does not track your physical location. Other players cannot see your country. A scheduled task removes daily region records after the reporting period.</li>
 </ul>
 <h3>2. Public information and moderation</h3>
 <p>Other App users can see your nickname, points, badge and rank. Do not put your real name, phone number, email or other personal information in your nickname. Users can report inappropriate nicknames. After review, an administrator may replace a nickname with a neutral name or restrict changes. The affected user receives an in-app explanation. A locked nickname cannot be changed by the user; contact us to request review.</p>
@@ -74,7 +74,7 @@
 <p>For access, correction, deletion, rights under applicable law or moderation appeals, contact One Soul Mission at <a href="mailto:salt418@naver.com">salt418@naver.com</a>. Minimal ownership verification may be requested. We update this policy and its date when processing changes and follow applicable notice and consent requirements.</p>
 </article>
 <article id="es" lang="es">
-<h2>Política de privacidad</h2><p>Última actualización: 30 de diciembre de 2026</p>
+<h2>Política de privacidad</h2><p>Última actualización: 31 de diciembre de 2026</p>
 <p>One Soul Mission (한영혼선교회) es responsable de la información personal tratada en la aplicación Preguntas bíblicas.</p>
 <h3>1. Información y finalidades</h3>
 <ul>
@@ -83,10 +83,10 @@
 <li>Cloud Firestore guarda el apodo, los puntos acumulados, la insignia seleccionada y la fecha de actualización para perfiles y clasificaciones. Un hash del apodo normalizado vinculado al UID evita nombres duplicados.</li>
 <li>Los puntos, el contenido desbloqueado, el progreso, las respuestas, las insignias y las estadísticas se guardan en el dispositivo y en una copia privada de la cuenta para recuperarlos al reinstalar la aplicación o cambiar de dispositivo. Las preferencias de idioma y sonido se guardan en el dispositivo.</li>
 <li>El servidor guarda los puntos ganados cada día según la hora de Corea y un hash del identificador de cada pregunta para evitar abonos duplicados. Para aplicar las reglas de estudio, comprobamos la fecha del primer registro del apodo, las lecturas adquiridas y el saldo disponible. Registramos en la cuenta los reembolsos, las ayudas y las categorías abiertas. La clasificación muestra los puntos ganados ayer.</li>
-<li>Las denuncias incluyen los UID del denunciante y del usuario denunciado, el apodo denunciado, el motivo seleccionado, el estado, las fechas, el identificador del administrador y sus medidas. También se guardan la aceptación de las reglas, restricciones y avisos.</li>
+<li>Las denuncias incluyen los UID del denunciante y del usuario denunciado, el apodo denunciado, el motivo seleccionado, el estado, las fechas, el identificador del administrador y sus medidas. Para revisar la denuncia, solo el administrador designado puede consultar el apodo actual del denunciante. No se revela su identidad al usuario denunciado. También se guardan la aceptación de las reglas, restricciones y avisos.</li>
 <li>Para verificar la eliminación, el servidor guarda un hash del código secreto, su fecha de emisión y el estado de eliminación. El código original se conserva en el almacenamiento seguro de la Aplicación y se transmite al solicitar la eliminación. Los límites de solicitudes usan hashes derivados del UID o de la IP de conexión, contadores y fechas de caducidad.</li>
 <li>Las consultas por correo utilizan tu dirección y mensaje para responder y verificar la titularidad. Firebase y el alojamiento web pueden tratar IP, datos del agente de usuario y otros datos técnicos para conexión y seguridad.</li>
-<li>Al ganar puntos guardamos temporalmente el código de región del dispositivo y el identificador de cuenta para contar los países representados entre los primeros mil jugadores que obtengan puntos cada día. Si falta la región, aparece como desconocida. La administración ve únicamente los países y sus cifras por fecha durante los últimos siete días. Una tarea periódica borra los registros de región al finalizar el período.</li>
+<li>Al ganar puntos guardamos temporalmente el código de región del dispositivo y el identificador de la cuenta para conocer el uso por país. Los administradores pueden ver los totales diarios por país de hasta mil jugadores con más puntos durante los últimos siete días. En las listas de ayer y de los últimos siete días, solo el administrador designado puede ver junto a tu apodo el país del dispositivo registrado el último día en que ganaste puntos en ese período. Si falta el dato, el país aparece como desconocido. No rastreamos tu ubicación física ni mostramos tu país a otros jugadores. Una tarea periódica borra los registros diarios de región al finalizar el período.</li>
 </ul>
 <h3>2. Información pública y moderación</h3>
 <p>Otros usuarios ven tu apodo, puntos, insignia y puesto. No incluyas tu nombre real, teléfono, correo u otros datos personales en el apodo. Los usuarios pueden denunciar apodos inapropiados. Tras revisarlos, un administrador puede sustituirlos por un nombre neutral o restringir sus cambios. Se explica el motivo al usuario afectado dentro de la Aplicación. Un apodo bloqueado no puede cambiarse directamente; puedes solicitar una revisión.</p>

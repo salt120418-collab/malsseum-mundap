@@ -11,7 +11,34 @@
 #learning-table strong+small{white-space:nowrap}
 #learning-table thead th{white-space:nowrap}
 #learning-table tbody th{font-weight:500;white-space:nowrap}
-#owner-ranking .date-list{min-width:400px}
+#owner-ranking .date-list{width:100%;min-width:0}
+#owner-ranking .date-list th,#owner-ranking .date-list td{word-break:keep-all}
+#owner-ranking .date-list td:nth-child(1),#owner-ranking .date-list td:nth-child(3),#owner-ranking .date-list th{white-space:nowrap}
+#owner-ranking .scorer bdi{font-weight:650;overflow-wrap:anywhere;word-break:normal}
+#owner-ranking .scorer span{display:inline-block;max-width:100%;padding:2px 7px;margin:2px 0 2px 6px;font-size:13px;line-height:1.45;color:#305c48;background:#ebf2ed;border-radius:7px;vertical-align:middle;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:680px){
+ #owner-ranking .date-list,#owner-ranking .date-list tbody{display:block}
+ #owner-ranking .date-list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #owner-ranking .date-list tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 9px;border-bottom:1px solid #dce3d6;padding:12px 0}
+ #owner-ranking .date-list tbody td{border:0;line-height:1.5;padding:0;min-width:0}
+ #owner-ranking .date-list td:nth-child(1){font-weight:700;color:#285f49;font-size:14px}
+ #owner-ranking .date-list td:nth-child(1)::after{content:"위"}
+ #owner-ranking .date-list td:nth-child(3){font-size:15px;font-weight:650;text-align:right}
+ #owner-ranking .date-list td:nth-child(4){grid-column:2/-1;color:#52675c;font-size:14px;overflow-wrap:anywhere}
+ #owner-ranking .date-list td:nth-child(4)::before{content:"가입일 ";}
+ #owner-ranking .scorer span{max-width:calc(100% - 6px)}
+}
+#reports .report-target,#reports .report-by{display:flex;align-items:center;flex-wrap:wrap;margin:0}
+#reports .report-target span,#reports .report-by span{flex:0 0 4.5em;margin-right:9px;font-size:15px;font-weight:600;color:#51675a}
+#reports bdi{max-width:100%;overflow-wrap:anywhere}
+#reports .report-by{margin-top:9px;padding-bottom:14px;border-bottom:1px solid #dfe5d9}
+#reports .report-by bdi{font-weight:650}
+#reports .report-by small{color:#52675c;font-size:13px;background:#edf3ec;border-radius:6px;padding:1px 6px;margin-left:8px}
+#reports .actions{gap:0;margin:10px 0 0 -10px}
+#reports .actions button{margin:10px 0 0 10px;max-width:calc(100% - 10px)}
+#reports .report-meta{margin:13px 0}
+#reports .report-meta p{margin:3px 0}
+#reports .report-meta p:last-child{font-size:13px;line-height:1.45;color:#5f7068}
 </style></head><body><main>
 <h1>말씀 문답 신고 관리</h1><p>한영혼선교회 관리자 전용</p>
 <form id="login" class="card"><label for="email">관리자 이메일</label><input type="email" id="email" required autocomplete="username"><label for="password">비밀번호</label><input type="password" id="password" required autocomplete="current-password"><div class="actions"><button id="login-button" disabled>로그인</button><button type="button" id="reset" class="secondary" disabled>비밀번호 재설정 메일</button></div></form>
@@ -36,14 +63,15 @@
 </div>
 <p class="muted">첫날 풀이율은 첫 방문자 중 그날 한 문제라도 답한 비율입니다. 다음 날 재참여율은 첫날 답한 분 중 바로 다음 날에도 답한 비율입니다. 오답도 포함하며 한 계정은 하루 한 번만 셉니다.</p>
 <hr>
-<h3>득점자 가입일과 가입 일수</h3>
+<h3>득점자 국가와 가입일</h3>
+<p class="muted">국가는 득점한 기기의 지역 설정입니다. 최근 7일은 각 이용자가 마지막으로 득점한 날을 기준으로 하며, 기록이 없으면 ‘국가 미확인’으로 표시합니다.</p>
 <p class="muted">한국 시간으로 계정을 만든 날을 1일째로 세어 오늘까지 표시합니다.</p>
 <div class="actions"><button id="daily-dates">어제 랭킹</button><button id="weekly-dates">최근 7일 랭킹</button></div>
 <p id="date-period" role="status"></p>
-<div class="table-wrap"><table class="date-list"><thead><tr><th>순위</th><th>닉네임</th><th>포인트</th><th>가입일 · 가입 일수</th></tr></thead><tbody id="date-rows"></tbody></table></div>
+<div class="table-wrap"><table class="date-list"><thead><tr><th>순위</th><th>닉네임 · 국가</th><th>포인트</th><th>가입일 · 가입 일수</th></tr></thead><tbody id="date-rows"></tbody></table></div>
 <button id="next-dates" hidden>다음 50명</button>
 </div>
 </section>
 <p id="status" class="status" role="status">연결 준비 중…</p><div id="reports"></div><button id="more" hidden>다음 50건</button>
 <p class="muted">신고를 확인한 뒤 조치하세요. 신고했다고 자동 제재하지 않습니다. “임시 이름 + 변경 제한”은 이름 수정만 제한하며 계정이나 학습 기록을 삭제하지 않습니다. 안내는 사용자가 앱을 열어 연결했을 때 표시됩니다.</p>
-</main><script type="module" src="admin.js?v=23-learning"></script></body></html>
+</main><script type="module" src="admin.js?v=23-owner2"></script></body></html>
